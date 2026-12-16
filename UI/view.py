@@ -46,12 +46,9 @@ class View:
 
         # Riga 3: Implementare la parte di ricerca del cammino minimo
         # TODO
-        self.pulsante_cammino_networkx = ft.Button("Cammino Minimo (NetworkX)", width=260,
-                                                   on_click=self.controller.handle_cammino_minimo_networkx if self.controller else None)
-        self.pulsante_cammino_ricorsivo = ft.Button("Cammino Minimo (Ricorsione)", width=260,
-                                                    on_click=self.controller.handle_cammino_minimo_ricorsivo if self.controller else None)
-        row3 = ft.Row([self.pulsante_cammino_networkx, self.pulsante_cammino_ricorsivo],
-                      alignment=ft.MainAxisAlignment.CENTER)
+        self.pulsante_cammino_minimo = ft.Button("Cammino Minimo", width=200,
+                                                 on_click=self.controller.handle_cammino_minimo if self.controller else None)
+        row3 = ft.Row([self.pulsante_cammino_minimo], alignment=ft.MainAxisAlignment.CENTER)
         self.lista_visualizzazione_3 = ft.ListView(expand=1, spacing=10, padding=20, auto_scroll=False)
 
         # --- Toggle Tema ---
