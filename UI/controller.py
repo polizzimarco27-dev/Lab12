@@ -61,3 +61,41 @@ class Controller:
     """Implementare la parte di ricerca del cammino minimo"""
     # TODO
 
+    def handle_cammino_minimo_networkx(self, e):
+        self._cerca_cammino_minimo("NetworkX")
+
+    def handle_cammino_minimo_ricorsivo(self, e):
+        self._cerca_cammino_minimo("Ricorsione")
+
+    def _cerca_cammino_minimo(self, tecnica):  # i due pulsanti fanno la stessa cosa, cambia solo la tecnica
+        min_p, max_p = self._model.get_edges_weight_min_max()
+        if min_p is None:  # grafo non ancora creato
+            self._view.show_alert("Crea prima il grafo.")
+            return
+
+        try:
+            soglia = float(self._view.txt_soglia.value)
+        except ValueError:
+            self._view.show_alert("Inserisci un numero valido per la soglia.")
+            return
+
+        if tecnica == "NetworkX":
+            path = self._model.cammino_minimo_networkx(soglia)
+        else:
+            path = self._model.cammino_minimo_ricorsivo(soglia)
+
+        self._view.lista_visualizzazione_3.controls.clear()
+        if len(path) == 0:
+            self._view.lista_visualizzazione_3.controls.append(
+                ft.Text(f"Nessun cammino valido con archi di peso > {soglia}"))
+        else:
+            totale = 0
+            righe = []
+            for i in range(len(path) - 1):
+                peso = self._model.G[path[i]][path[i + 1]]["weight"]  # il peso lo ripesco dal grafo
+                totale += peso
+                righe.append(ft.Text(f"{path[i]} --> {path[i + 1]}: {peso:.2f}"))
+            self._view.lista_visualizzazione_3.controls.append(
+                ft.Text(f"Cammino minimo ({tecnica}), peso totale: {totale:.2f}"))
+            self._view.lista_visualizzazione_3.controls.extend(righe)
+        self._view.page.update()
